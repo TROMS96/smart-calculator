@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SmartCalc — Flex/Yacc Style Calculator</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="logo">
+        <span class="logo-mark">Σ</span>
+        <div>
+          <h1>SmartCalc</h1>
+          <p>Expression engine · Flex / Yacc inspired</p>
+        </div>
+      </div>
+      <div class="mode-toggle">
+        <button id="btn-deg" class="mode-btn">DEG</button>
+        <button id="btn-rad" class="mode-btn active">RAD</button>
+      </div>
+    </header>
+
+    <main class="calculator">
+      <div class="display">
+        <div id="history" class="history"></div>
+        <div id="expression" class="expression" contenteditable="true" spellcheck="false"></div>
+        <div id="result" class="result">0</div>
+      </div>
+
+      <div class="keys">
+        <!-- Row 1 -->
+        <button class="key fn" data-fn="sin">sin</button>
+        <button class="key fn" data-fn="cos">cos</button>
+        <button class="key fn" data-fn="tan">tan</button>
+        <button class="key fn" data-fn="log">log</button>
+        <button class="key fn" data-fn="ln">ln</button>
+
+        <!-- Row 2 -->
+        <button class="key fn" data-fn="asin">asin</button>
+        <button class="key fn" data-fn="acos">acos</button>
+        <button class="key fn" data-fn="atan">atan</button>
+        <button class="key fn" data-fn="sqrt">√</button>
+        <button class="key fn" data-fn="pow">xʸ</button>
+
+        <!-- Row 3 -->
+        <button class="key action" data-action="clear">C</button>
+        <button class="key action" data-action="backspace">⌫</button>
+        <button class="key op" data-op="(">(</button>
+        <button class="key op" data-op=")">)</button>
+        <button class="key op" data-op="%">%</button>
+
+        <!-- Row 4 -->
+        <button class="key num" data-num="7">7</button>
+        <button class="key num" data-num="8">8</button>
+        <button class="key num" data-num="9">9</button>
+        <button class="key op" data-op="/">÷</button>
+        <button class="key op" data-op="^">^</button>
+
+        <!-- Row 5 -->
+        <button class="key num" data-num="4">4</button>
+        <button class="key num" data-num="5">5</button>
+        <button class="key num" data-num="6">6</button>
+        <button class="key op" data-op="*">×</button>
+        <button class="key const" data-const="pi">π</button>
+
+        <!-- Row 6 -->
+        <button class="key num" data-num="1">1</button>
+        <button class="key num" data-num="2">2</button>
+        <button class="key num" data-num="3">3</button>
+        <button class="key op" data-op="-">−</button>
+        <button class="key const" data-const="e">e</button>
+
+        <!-- Row 7 -->
+        <button class="key num zero" data-num="0">0</button>
+        <button class="key num" data-num=".">.</button>
+        <button class="key op" data-op="+">+</button>
+        <button class="key equals" data-action="equals">=</button>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <p>Type expressions freely · Press Enter or = to evaluate</p>
+      <p class="hint">Native Flex + Yacc version available in <code>/native</code></p>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
